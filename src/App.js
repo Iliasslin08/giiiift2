@@ -1,84 +1,139 @@
 import React, { useState } from "react";
-import image from "./imagae2.jpg";
+import image1 from "./WhatsApp Image 2026-05-05 at 23.29.12.jpeg";
+import image2 from "./WhatsApp Image 2026-05-07 at 22.11.42.jpeg";
+
 
 function App() {
-  const [quality, setQuality] = useState("");
+  const [yesSize, setYesSize] = useState(20);
+  const [showSad, setShowSad] = useState(false);
+  const [accepted, setAccepted] = useState(false);
+
+  const handleNo = () => {
+    setYesSize((prev) => prev + 10);
+    setShowSad(true);
+  };
+
+  const handleYes = () => {
+    setAccepted(true);
+  };
 
   return (
     <div
       style={{
-        textAlign: "center",
-        padding: "30px",
-        fontFamily: "Arial",
-        backgroundColor: "#ffe6f0",
+        background: "linear-gradient(135deg, #ffe0ec 0%, #ffcce0 100%)",
         minHeight: "100vh",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        flexDirection: "column",
+        fontFamily: "Arial",
+        textAlign: "center",
+        padding: "20px",
       }}
     >
-      <h1>small gift for u 💖</h1>
+      {!accepted ? (
+        <>
+          <h1 style={{ color: "#ff4d88", marginBottom: "20px" }}>
+            Do You Want To Be Mine? 💖
+          </h1>
 
-      <select
-        value={quality}
-        onChange={(e) => setQuality(e.target.value)}
-        style={{
-          padding: "10px",
-          fontSize: "16px",
-          borderRadius: "10px",
-        }}
-      >
-        <option value="">Choose quality moon</option>
-        <option value="320">320</option>
-        <option value="1080">1080 HD</option>
-        <option value="4050">4050 HD</option>
-
-      </select>
-
-      {quality === "320" && (
-        <div style={{ marginTop: "30px" }}>
-          <h2>Mode 320 🌙</h2>
           <img
-            src="https://i.redd.it/l55tntp2dok51.jpg"
-            alt="girl"
-            width="300"
-            style={{ borderRadius: "20px" }}
+            src={
+              showSad
+                ? "https://media.tenor.com/pz6P4Q7KJ1AAAAAi/mochi-peachcat.gif"
+                : "https://media.tenor.com/LrSL7XDKVbgAAAAi/cute-animal.gif"
+            }
+            alt="mood"
+            width="220"
+            style={{
+              marginBottom: "30px",
+              borderRadius: "25px",
+            }}
           />
-        </div>
-      )}
 
-      {quality === "1080" && (
-        <div style={{ marginTop: "30px" }}>
-          <h2>Mode 1080 HD ✨</h2>
-          <img
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4wgFUnxOU3vWqpzEW6jjZiJl2uuR0nROynQ&s"
-            alt="girl"
-            width="300"
-            style={{ borderRadius: "20px" }}
-          />
-          <br /><br />
-          
-        </div>
+          <div>
+            <button
+              onClick={handleYes}
+              style={{
+                fontSize: `${yesSize}px`,
+                padding: "12px 28px",
+                margin: "10px",
+                backgroundColor: "#ff4d88",
+                color: "white",
+                border: "none",
+                borderRadius: "15px",
+                cursor: "pointer",
+                transition: "0.3s",
+              }}
+            >
+              YES 💕
+            </button>
 
-      )}
-      {quality === "720" && (
-        <div style={{ marginTop: "30px" }}>
-          <h2>Mode 720p 🌙</h2>
+            <button
+              onClick={handleNo}
+              style={{
+                fontSize: "20px",
+                padding: "12px 28px",
+                margin: "10px",
+                backgroundColor: "#999",
+                color: "white",
+                border: "none",
+                borderRadius: "15px",
+                cursor: "pointer",
+              }}
+            >
+              NO 💔
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <h1 style={{ color: "#ff007f", marginBottom: "20px" }}>
+            YEEESSSS 💖✨
+          </h1>
+
           <img
-            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330"
-            alt="girl"
-            width="300"
-            style={{ borderRadius: "20px" }}
+            src="https://media.tenor.com/s--312__jnoAAAAi/kiss-cute.gif"
+            alt="happy"
+            width="230"
+            style={{
+              borderRadius: "20px",
+              marginBottom: "20px",
+            }}
           />
-        </div>
-      )}
-      {quality === "4050" && (
-        <div style={{ marginTop: "30px" }}>
-          <h2>you are the moon❤</h2>
-          <img
-            src={image}
-            alt="girl"
-            width="300"
-            style={{ borderRadius: "20px" }}
-          />
-        </div>
+
+          <h2 style={{ color: "#ff4d88" }}>
+            Now We Are Together 💞
+          </h2>
+
+          <div
+            style={{
+              display: "flex",
+              gap: "20px",
+              marginTop: "30px",
+              flexWrap: "wrap",
+              justifyContent: "center",
+            }}
+          >
+            <img
+              src={image1}
+              alt="photo1"
+              width="300"
+              style={{
+                borderRadius: "20px",
+              }}
+            />
+
+            <img
+              src={image2}
+              alt="photo2"
+              width="300"
+              style={{
+                borderRadius: "20px",
+              }}
+            />
+          </div>
+        </>
       )}
     </div>
   );
